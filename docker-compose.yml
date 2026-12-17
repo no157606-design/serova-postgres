@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: serova
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: serova_db
+      POSTGRES_USER: serova_user
+      POSTGRES_PASSWORD: serova_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_serova:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U serova_user -d serova_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata_serova:
